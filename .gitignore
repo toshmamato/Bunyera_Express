@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+client/.next/
+client/out/
+dist/
+build/
+.DS_Store
+*.log
+
+BUNYERA_*.txt
+
+*.bak
+*.backup
