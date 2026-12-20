@@ -1,9 +1,9 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState } from "react";
 import { BellRing, Clock, Volume2 } from "lucide-react";
 
-const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000").replace(/\/api\/?$/, "");
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "https://bunyera-express.onrender.com").replace(/\/api\/?$/, "");
 
 function playKitchenBell() {
   try {

@@ -1,7 +1,7 @@
-﻿'use client';
+'use client';
 import React, { useState, useEffect } from 'react';
 
-const API_BASE = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000').replace(/\/api\/?$/, '');
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || 'https://bunyera-express.onrender.com').replace(/\/api\/?$/, '');
 
 const TASHKENT_ZONES = [
   { label: 'Chilonzor (Restoran oldi)', lat: 41.2858, lng: 69.2036 },

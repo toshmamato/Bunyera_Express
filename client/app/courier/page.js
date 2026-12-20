@@ -1,9 +1,9 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import { Bike, CheckCircle2, Navigation, Phone, PackageCheck } from "lucide-react";
 
-const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000").replace(/\/api\/?$/, "");
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "https://bunyera-express.onrender.com").replace(/\/api\/?$/, "");
 
 export default function CourierMiniAppPage() {
   const [orders, setOrders] = useState([]);

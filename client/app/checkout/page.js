@@ -12,7 +12,7 @@ import {
 import { useCart } from "@/context/CartContext";
 import { useLanguage } from "@/context/LanguageContext";
 
-const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000").replace(/\/api\/?$/, "");
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "https://bunyera-express.onrender.com").replace(/\/api\/?$/, "");
 
 const UPSELL_ITEMS = [
   { _id: "upsell-cola", name: "Coca-Cola 0.5L (Muzdek)", price: 12000 },
