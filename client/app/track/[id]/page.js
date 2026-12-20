@@ -176,6 +176,8 @@ export default function TrackOrderPage() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
+  const [demoStep, setDemoStep] = useState(0);
+  const [showDemoCall, setShowDemoCall] = useState(false);
 
   const loadOrder = useCallback(async (manual = false) => {
     if (!id) return;
@@ -212,6 +214,21 @@ export default function TrackOrderPage() {
   const statusIndex = normalizeStatus(order?.status);
   const isCancelled = statusIndex === -1;
   const isDelivered = statusIndex === 3;
+  useEffect(() => {
+    if (!order || isCancelled || isDelivered) return;
+
+    setDemoStep(0);
+    setShowDemoCall(false);
+
+    const callTimer = setTimeout(() => {
+      setDemoStep(3);
+      setShowDemoCall(true);
+    }, 25000);
+
+    return () => {
+      clearTimeout(callTimer);
+    };
+  }, [id, Boolean(order), isCancelled, isDelivered]);
 
   const statusLabels = [
     t.confirmed,
@@ -227,8 +244,8 @@ export default function TrackOrderPage() {
     order?.paymentMethod === "cash"
       ? t.cash
       : order?.paymentMethod === "demo"
-      ? t.demo
-      : order?.paymentMethod || t.unknown;
+        ? t.demo
+        : order?.paymentMethod || t.unknown;
 
   const total =
     order?.pricing?.total ??
@@ -240,12 +257,14 @@ export default function TrackOrderPage() {
 
   if (loading) {
     return (
+      
       <section className="container-luxury flex min-h-[65vh] items-center justify-center py-16">
         <div className="text-center">
           <LoaderCircle className="mx-auto h-10 w-10 animate-spin text-gold" />
           <p className="mt-5 text-sm text-muted">{t.loading}</p>
         </div>
       </section>
+      
     );
   }
 
@@ -357,9 +376,17 @@ export default function TrackOrderPage() {
             </div>
             <motion.div
               className="absolute z-10 text-3xl"
-              initial={{ left: "12%", top: "68%" }}
-              animate={{ left: ["12%", "32%", "53%", "76%"], top: ["68%", "58%", "38%", "18%"] }}
-              transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+              initial={{ left: "80%", top: "70%" }}
+              animate={{
+                left: ["80%", "12%", "12%", "76%"],
+                top: ["70%", "68%", "68%", "18%"],
+              }}
+              transition={{
+                duration: 25,
+                times: [0, 0.4, 0.6, 1],
+                ease: "linear",
+                repeat: 0,
+              }}
             >
               🛵
             </motion.div>
@@ -368,8 +395,8 @@ export default function TrackOrderPage() {
             {lang === "ru"
               ? "Демонстрационная анимация маршрута. Реальное GPS-местоположение курьера не используется."
               : lang === "en"
-              ? "Simulated route animation. The courier's real GPS location is not being used."
-              : "Bu xarita demo animatsiya. Kuryerning haqiqiy GPS joylashuvi ishlatilmaydi."}
+                ? "Simulated route animation. The courier's real GPS location is not being used."
+                : "Bu xarita demo animatsiya. Kuryerning haqiqiy GPS joylashuvi ishlatilmaydi."}
           </p>
         </div>
       )}
@@ -409,15 +436,13 @@ export default function TrackOrderPage() {
                           scale: current ? 1.08 : 1,
                           borderColor: completed ? "#C9A84C" : "rgba(255,255,255,0.12)",
                         }}
-                        className={`flex h-12 w-12 items-center justify-center rounded-full border bg-midnight ${
-                          completed ? "text-gold" : "text-muted"
-                        }`}
+                        className={`flex h-12 w-12 items-center justify-center rounded-full border bg-midnight ${completed ? "text-gold" : "text-muted"
+                          }`}
                       >
                         <Icon className="h-5 w-5" />
                       </motion.div>
-                      <p className={`mt-3 text-[10px] leading-4 sm:text-xs ${
-                        completed ? "text-ivory" : "text-muted"
-                      }`}>
+                      <p className={`mt-3 text-[10px] leading-4 sm:text-xs ${completed ? "text-ivory" : "text-muted"
+                        }`}>
                         {t[stage.status]}
                       </p>
                       {current && (
@@ -448,8 +473,8 @@ export default function TrackOrderPage() {
                   {isCancelled
                     ? t.cancelledInfo
                     : isDelivered
-                    ? t.deliveredInfo
-                    : t.trackingDescription}
+                      ? t.deliveredInfo
+                      : t.trackingDescription}
                 </p>
               </div>
             </div>
@@ -501,6 +526,27 @@ export default function TrackOrderPage() {
           </div>
         </aside>
       </div>
-    </section>
+    
+{showDemoCall && (
+  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-5">
+    <div className="w-full max-w-sm rounded-2xl border border-gold/30 bg-[#171717] p-7 text-center shadow-2xl">
+      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-500/15 text-3xl">📞</div>
+      <p className="mt-5 text-xs tracking-widest text-gold">DEMO CALL</p>
+      <h2 className="mt-3 font-serif text-2xl text-white">
+        {lang === "ru" ? "Курьер доставил заказ!" : lang === "en" ? "Your courier has arrived!" : "Kuryer buyurtmangizni olib keldi!"}
+      </h2>
+      <p className="mt-3 text-sm text-gray-400">
+        {lang === "ru" ? "Ваш заказ доставлен. Спасибо!" : lang === "en" ? "Your order has arrived. Thank you!" : "Buyurtmangizni olib keldim. Yoqimli ishtaha!"}
+      </p>
+      <Link href={`/receipt/${encodeURIComponent(order.orderNumber || id)}`} className="btn-gold mt-7 flex w-full justify-center py-3">
+        {lang === "ru" ? "Посмотреть чек" : lang === "en" ? "View receipt" : "Chekni ko‘rish"}
+      </Link>
+      <button onClick={() => setShowDemoCall(false)} className="mt-4 text-sm text-gray-400 hover:text-white">
+        {lang === "ru" ? "Закрыть" : lang === "en" ? "Close" : "Yopish"}
+      </button>
+    </div>
+  </div>
+)}
+</section>
   );
 }
