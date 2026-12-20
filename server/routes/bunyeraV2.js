@@ -1,4 +1,4 @@
-import express from "express";
+﻿import express from "express";
 import { randomBytes } from "node:crypto";
 import mongoose from "mongoose";
 import PromoCode from "../models/PromoCode.js";
@@ -111,6 +111,8 @@ router.get("/orders/track/:code", async (req, res) => {
       paymentStatus: order.paymentStatus,
       paymentMethod: order.paymentMethod,
       createdAt: order.createdAt,
+      customer: order.customer,
+      items: order.items,
       pricing: order.pricing,
       totalAmount: order.totalAmount
     });
@@ -256,11 +258,11 @@ router.post("/orders/v2", protect, async (req, res) => {
     }
 
     Promise.resolve(sendTelegramNotification(
-      `🍔 <b>Yangi Bunyera Express buyurtma: ${order.orderNumber}</b>\n` +
-      `👤 ${order.customer.name} (${order.customer.phone})\n` +
-      `📍 ${order.customer.address}\n` +
-      `💳 ${order.paymentMethod.toUpperCase()}\n` +
-      `💰 ${total.toLocaleString()} so'm`
+      `рџЌ” <b>Yangi Bunyera Express buyurtma: ${order.orderNumber}</b>\n` +
+      `рџ‘¤ ${order.customer.name} (${order.customer.phone})\n` +
+      `рџ“Ќ ${order.customer.address}\n` +
+      `рџ’і ${order.paymentMethod.toUpperCase()}\n` +
+      `рџ’° ${total.toLocaleString()} so'm`
     )).catch(error => console.error("Telegram:", error.message));
 
     res.status(201).json(order);
@@ -300,7 +302,7 @@ router.patch("/orders/:id/status", protect, adminOnly, async (req, res) => {
 
     if (status) {
       Promise.resolve(sendTelegramNotification(
-        `🚚 <b>${order.orderNumber}</b> holati: <b>${status.toUpperCase()}</b>`
+        `рџљљ <b>${order.orderNumber}</b> holati: <b>${status.toUpperCase()}</b>`
       )).catch(error => console.error("Telegram:", error.message));
     }
 

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
@@ -57,39 +57,39 @@ const translations = {
     connection: "Server bilan aloqa vaqtincha uzildi.",
   },
   ru: {
-    eyebrow: "ОТСЛЕЖИВАНИЕ ЗАКАЗА",
-    title: "Статус заказа",
-    back: "Вернуться в кабинет",
-    refresh: "Обновить",
-    loading: "Загрузка данных заказа...",
-    errorTitle: "Не удалось найти заказ",
-    retry: "Повторить",
-    notFound: "Заказ не найден или указан неверный код.",
-    updateError: "Не удалось обновить статус заказа.",
-    confirmed: "Подтверждён",
-    preparing: "Готовится",
-    onTheWay: "В пути",
-    delivered: "Доставлен",
-    cancelled: "Отменён",
-    currentStatus: "Текущий статус",
-    orderNumber: "Номер заказа",
-    created: "Создан",
-    updated: "Последнее обновление",
-    payment: "Оплата",
-    paymentMethod: "Способ оплаты",
-    paid: "Оплачен",
-    pending: "Ожидает оплаты",
-    total: "Итого",
-    cash: "Наличными",
-    demo: "Демо-оплата",
-    unknown: "Неизвестно",
-    trackingInfo: "Информация",
-    trackingDescription: "Статус заказа автоматически обновляется с сервера. Данные GPS курьера пока недоступны.",
-    cancelledInfo: "Этот заказ отменён.",
-    deliveredInfo: "Заказ отмечен как доставленный. Спасибо за покупку!",
-    noGps: "GPS-отслеживание недоступно",
-    noEta: "Время доставки ещё не определено",
-    connection: "Временно потеряна связь с сервером.",
+    eyebrow: "РћРўРЎР›Р•Р–РР’РђРќРР• Р—РђРљРђР—Рђ",
+    title: "РЎС‚Р°С‚СѓСЃ Р·Р°РєР°Р·Р°",
+    back: "Р’РµСЂРЅСѓС‚СЊСЃСЏ РІ РєР°Р±РёРЅРµС‚",
+    refresh: "РћР±РЅРѕРІРёС‚СЊ",
+    loading: "Р—Р°РіСЂСѓР·РєР° РґР°РЅРЅС‹С… Р·Р°РєР°Р·Р°...",
+    errorTitle: "РќРµ СѓРґР°Р»РѕСЃСЊ РЅР°Р№С‚Рё Р·Р°РєР°Р·",
+    retry: "РџРѕРІС‚РѕСЂРёС‚СЊ",
+    notFound: "Р—Р°РєР°Р· РЅРµ РЅР°Р№РґРµРЅ РёР»Рё СѓРєР°Р·Р°РЅ РЅРµРІРµСЂРЅС‹Р№ РєРѕРґ.",
+    updateError: "РќРµ СѓРґР°Р»РѕСЃСЊ РѕР±РЅРѕРІРёС‚СЊ СЃС‚Р°С‚СѓСЃ Р·Р°РєР°Р·Р°.",
+    confirmed: "РџРѕРґС‚РІРµСЂР¶РґС‘РЅ",
+    preparing: "Р“РѕС‚РѕРІРёС‚СЃСЏ",
+    onTheWay: "Р’ РїСѓС‚Рё",
+    delivered: "Р”РѕСЃС‚Р°РІР»РµРЅ",
+    cancelled: "РћС‚РјРµРЅС‘РЅ",
+    currentStatus: "РўРµРєСѓС‰РёР№ СЃС‚Р°С‚СѓСЃ",
+    orderNumber: "РќРѕРјРµСЂ Р·Р°РєР°Р·Р°",
+    created: "РЎРѕР·РґР°РЅ",
+    updated: "РџРѕСЃР»РµРґРЅРµРµ РѕР±РЅРѕРІР»РµРЅРёРµ",
+    payment: "РћРїР»Р°С‚Р°",
+    paymentMethod: "РЎРїРѕСЃРѕР± РѕРїР»Р°С‚С‹",
+    paid: "РћРїР»Р°С‡РµРЅ",
+    pending: "РћР¶РёРґР°РµС‚ РѕРїР»Р°С‚С‹",
+    total: "РС‚РѕРіРѕ",
+    cash: "РќР°Р»РёС‡РЅС‹РјРё",
+    demo: "Р”РµРјРѕ-РѕРїР»Р°С‚Р°",
+    unknown: "РќРµРёР·РІРµСЃС‚РЅРѕ",
+    trackingInfo: "РРЅС„РѕСЂРјР°С†РёСЏ",
+    trackingDescription: "РЎС‚Р°С‚СѓСЃ Р·Р°РєР°Р·Р° Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё РѕР±РЅРѕРІР»СЏРµС‚СЃСЏ СЃ СЃРµСЂРІРµСЂР°. Р”Р°РЅРЅС‹Рµ GPS РєСѓСЂСЊРµСЂР° РїРѕРєР° РЅРµРґРѕСЃС‚СѓРїРЅС‹.",
+    cancelledInfo: "Р­С‚РѕС‚ Р·Р°РєР°Р· РѕС‚РјРµРЅС‘РЅ.",
+    deliveredInfo: "Р—Р°РєР°Р· РѕС‚РјРµС‡РµРЅ РєР°Рє РґРѕСЃС‚Р°РІР»РµРЅРЅС‹Р№. РЎРїР°СЃРёР±Рѕ Р·Р° РїРѕРєСѓРїРєСѓ!",
+    noGps: "GPS-РѕС‚СЃР»РµР¶РёРІР°РЅРёРµ РЅРµРґРѕСЃС‚СѓРїРЅРѕ",
+    noEta: "Р’СЂРµРјСЏ РґРѕСЃС‚Р°РІРєРё РµС‰С‘ РЅРµ РѕРїСЂРµРґРµР»РµРЅРѕ",
+    connection: "Р’СЂРµРјРµРЅРЅРѕ РїРѕС‚РµСЂСЏРЅР° СЃРІСЏР·СЊ СЃ СЃРµСЂРІРµСЂРѕРј.",
   },
   en: {
     eyebrow: "ORDER TRACKING",
@@ -148,10 +148,10 @@ function normalizeStatus(status) {
 }
 
 function formatDate(value, locale) {
-  if (!value) return "—";
+  if (!value) return "вЂ”";
 
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "—";
+  if (Number.isNaN(date.getTime())) return "вЂ”";
 
   return new Intl.DateTimeFormat(locale, {
     dateStyle: "medium",
@@ -161,7 +161,7 @@ function formatDate(value, locale) {
 
 function formatMoney(value) {
   const amount = Number(value);
-  if (!Number.isFinite(amount)) return "—";
+  if (!Number.isFinite(amount)) return "вЂ”";
 
   return new Intl.NumberFormat("uz-UZ").format(amount) + " so'm";
 }
@@ -314,6 +314,65 @@ export default function TrackOrderPage() {
         </div>
       )}
 
+      {!isCancelled && !isDelivered && (
+        <div className="mt-8 overflow-hidden rounded-xl border border-gold/25 bg-surface p-5">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <div>
+              <p className="text-xs uppercase tracking-widest text-gold">BUNYERA EXPRESS</p>
+              <h2 className="mt-1 text-lg text-ivory">
+                {lang === "ru" ? "Курьер в пути" : lang === "en" ? "Courier tracking" : "Kuryer kuzatuvi"}
+              </h2>
+            </div>
+            <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-[10px] font-bold tracking-wider text-amber-300">
+              DEMO
+            </span>
+          </div>
+
+          <div className="relative h-64 overflow-hidden rounded-lg border border-white/10 bg-[#18251f]">
+            <div className="absolute inset-0 opacity-30"
+              style={{
+                backgroundImage: "linear-gradient(35deg, transparent 46%, #718477 47%, #718477 49%, transparent 50%), linear-gradient(120deg, transparent 46%, #718477 47%, #718477 49%, transparent 50%)",
+                backgroundSize: "95px 85px"
+              }}
+            />
+            <div className="absolute left-[8%] top-[18%] h-3 w-[84%] rotate-[18deg] rounded-full bg-[#53665b]" />
+            <div className="absolute left-[8%] top-[68%] h-3 w-[84%] -rotate-[13deg] rounded-full bg-[#53665b]" />
+            <div className="absolute left-[45%] top-[-15%] h-[130%] w-3 rotate-[20deg] rounded-full bg-[#53665b]" />
+            <svg viewBox="0 0 600 260" className="absolute inset-0 h-full w-full">
+              <path d="M75 205 Q180 195 250 145 T520 55"
+                fill="none" stroke="#C9A84C" strokeWidth="4"
+                strokeDasharray="9 8" strokeLinecap="round" />
+            </svg>
+            <div className="absolute left-[9%] bottom-[14%] flex flex-col items-center">
+              <span className="text-2xl">🍔</span>
+              <span className="rounded bg-black/70 px-2 py-1 text-[9px] text-white">
+                {lang === "ru" ? "Ресторан" : lang === "en" ? "Restaurant" : "Restoran"}
+              </span>
+            </div>
+            <div className="absolute right-[9%] top-[12%] flex flex-col items-center">
+              <span className="text-2xl">🏠</span>
+              <span className="rounded bg-black/70 px-2 py-1 text-[9px] text-white">
+                {lang === "ru" ? "Вы" : lang === "en" ? "You" : "Siz"}
+              </span>
+            </div>
+            <motion.div
+              className="absolute z-10 text-3xl"
+              initial={{ left: "12%", top: "68%" }}
+              animate={{ left: ["12%", "32%", "53%", "76%"], top: ["68%", "58%", "38%", "18%"] }}
+              transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+            >
+              🛵
+            </motion.div>
+          </div>
+          <p className="mt-3 text-xs leading-5 text-muted">
+            {lang === "ru"
+              ? "Демонстрационная анимация маршрута. Реальное GPS-местоположение курьера не используется."
+              : lang === "en"
+              ? "Simulated route animation. The courier's real GPS location is not being used."
+              : "Bu xarita demo animatsiya. Kuryerning haqiqiy GPS joylashuvi ishlatilmaydi."}
+          </p>
+        </div>
+      )}
       <div className="mt-8 grid gap-6 lg:grid-cols-3">
         <div className="border border-gold/25 bg-surface p-6 sm:p-8 lg:col-span-2">
           <div className="flex flex-wrap items-center justify-between gap-3">
