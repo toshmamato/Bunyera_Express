@@ -18,9 +18,23 @@ connectDB();
 const app = express();
 
 app.use(helmet());
+const allowedOrigins = [
+  "https://bunyera-express.vercel.app",
+  "http://localhost:3000",
+  process.env.CLIENT_URL?.replace(/\/$/, "")
+].filter(Boolean);
+
 app.use(cors({
-  origin: process.env.CLIENT_URL || "http://localhost:3000",
-  credentials: true
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error("CORS: Origin not allowed"));
+    }
+  },
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"]
 }));
 app.use(morgan("dev"));
 app.use(express.json({ limit: "1mb" }));
