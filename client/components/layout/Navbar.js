@@ -1,36 +1,51 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  ShoppingBag,
-  Wallet,
-  Users,
-  Bike,
-  Shield,
-  Menu,
-  X,
-  Utensils,
-  Home,
-  UserRound,
+  ShoppingBag, Users, Bike, Shield, Menu, X,
+  Utensils, Home, UserRound,
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useLanguage } from "@/context/LanguageContext";
+
+const translations = {
+  uz: {
+    home: "Bosh sahifa", menu: "Menyu", profile: "Profil",
+    group: "Guruh", courier: "Kuryer", admin: "Admin",
+    cart: "Savat", choose: "Tilni tanlang",
+    open: "Menyuni ochish", close: "Menyuni yopish",
+  },
+  ru: {
+  home: "Главная", menu: "Меню", profile: "Профиль",
+  group: "Группа", courier: "Курьер", admin: "Админ",
+  cart: "Корзина", choose: "Выберите язык",
+  open: "Открыть меню", close: "Закрыть меню",
+},
+  en: {
+    home: "Home", menu: "Menu", profile: "Profile",
+    group: "Group", courier: "Courier", admin: "Admin",
+    cart: "Cart", choose: "Choose language",
+    open: "Open menu", close: "Close menu",
+  },
+};
 
 export default function Navbar() {
   const pathname = usePathname();
   const { itemCount } = useCart();
   const { lang, setLang } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const t = translations[lang] || translations.uz;
 
   const navItems = [
-    { href: "/", label: "Bosh sahifa", icon: Home },
-    { href: "/menu", label: "Menyu", icon: Utensils },
-    { href: "/profile", label: "Profil", icon: UserRound },
-    { href: "/group/GRP-2026", label: "Guruh", icon: Users },
-    { href: "/courier", label: "Kuryer", icon: Bike },
-    { href: "/admin", label: "Admin", icon: Shield },
+    { href: "/", label: t.home, icon: Home },
+    { href: "/menu", label: t.menu, icon: Utensils },
+    { href: "/profile", label: t.profile, icon: UserRound },
+    { href: "/group/GRP-2026", label: t.group, icon: Users },
+    { href: "/courier", label: t.courier, icon: Bike },
+    { href: "/admin", label: t.admin, icon: Shield },
   ];
 
   const isActive = (href) =>
@@ -42,18 +57,11 @@ export default function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
-
-    return () => {
-      document.body.style.overflow = "";
-    };
+    return () => { document.body.style.overflow = ""; };
   }, [mobileOpen]);
 
   const LanguageButtons = ({ mobile = false }) => (
-    <div
-      className={`flex items-center rounded-full border border-white/10 bg-white/[0.03] p-1 ${
-        mobile ? "w-fit" : ""
-      }`}
-    >
+    <div className={`flex items-center rounded-full border border-white/10 bg-white/[0.03] p-1 ${mobile ? "w-fit" : ""}`}>
       {["uz", "ru", "en"].map((code) => (
         <button
           key={code}
@@ -76,11 +84,7 @@ export default function Navbar() {
       <header className="sticky top-0 z-50 border-b border-gold/15 bg-midnight/90 shadow-luxury backdrop-blur-2xl">
         <div className="container-luxury">
           <div className="flex h-[76px] items-center justify-between gap-4 lg:h-[88px]">
-            <Link
-              href="/"
-              className="group flex shrink-0 flex-col"
-              onClick={() => setMobileOpen(false)}
-            >
+            <Link href="/" className="group flex shrink-0 flex-col" onClick={() => setMobileOpen(false)}>
               <span className="font-serif text-xl tracking-[0.08em] text-ivory transition-colors group-hover:text-gold sm:text-2xl">
                 BUNYERA <span className="text-gold">EXPRESS</span>
               </span>
@@ -93,78 +97,36 @@ export default function Navbar() {
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const active = isActive(item.href);
-
                 return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={`group relative flex items-center gap-2 py-3 text-[10px] font-semibold uppercase tracking-[0.17em] transition-colors ${
-                      active
-                        ? "text-gold"
-                        : "text-ivory/65 hover:text-gold"
-                    }`}
-                  >
+                  <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined}
+                    className={`group relative flex items-center gap-2 py-3 text-[10px] font-semibold uppercase tracking-[0.17em] transition-colors ${active ? "text-gold" : "text-ivory/65 hover:text-gold"}`}>
                     <Icon className="h-3.5 w-3.5 text-gold/70" />
                     {item.label}
-                    <span
-                      className={`absolute bottom-0 left-0 h-px bg-gold transition-all duration-300 ${
-                        active ? "w-full" : "w-0 group-hover:w-full"
-                      }`}
-                    />
+                    <span className={`absolute bottom-0 left-0 h-px bg-gold transition-all duration-300 ${active ? "w-full" : "w-0 group-hover:w-full"}`} />
                   </Link>
                 );
               })}
             </nav>
 
             <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-              <div className="hidden sm:block">
-                <LanguageButtons />
-              </div>
-              <Link
-                href="/profile"
-                aria-label="Profilni ochish"
-                title="Profil"
-                className={`group flex h-10 items-center gap-2 rounded-full border px-3 transition-all duration-300 ${
-                  pathname.startsWith("/profile")
-                    ? "border-gold bg-gold/15 text-gold"
-                    : "border-gold/30 bg-white/[0.03] text-ivory hover:border-gold hover:bg-gold/10 hover:text-gold"
-                }`}
-              >
+              <div className="hidden sm:block"><LanguageButtons /></div>
+              <Link href="/profile" aria-label={t.profile} title={t.profile}
+                className={`group flex h-10 items-center gap-2 rounded-full border px-3 transition-all duration-300 ${pathname.startsWith("/profile") ? "border-gold bg-gold/15 text-gold" : "border-gold/30 bg-white/[0.03] text-ivory hover:border-gold hover:bg-gold/10 hover:text-gold"}`}>
                 <UserRound className="h-4 w-4 text-gold transition-transform group-hover:scale-110" />
-                <span className="hidden text-[10px] font-bold uppercase tracking-wider sm:inline">
-                  Profil
-                </span>
+                <span className="hidden text-[10px] font-bold uppercase tracking-wider sm:inline">{t.profile}</span>
               </Link>
 
-              <Link
-                href="/cart"
-                aria-label="Savatni ochish"
-                className="group relative flex h-10 items-center gap-2 rounded-full border border-gold/30 bg-gold/[0.07] px-3.5 text-ivory transition-all duration-300 hover:border-gold hover:bg-gold/15"
-              >
+              <Link href="/cart" aria-label={t.cart}
+                className="group relative flex h-10 items-center gap-2 rounded-full border border-gold/30 bg-gold/[0.07] px-3.5 text-ivory transition-all duration-300 hover:border-gold hover:bg-gold/15">
                 <ShoppingBag className="h-4 w-4 text-gold transition-transform group-hover:scale-110" />
-                <span className="hidden text-[10px] font-bold uppercase tracking-wider sm:inline">
-                  Savat
-                </span>
-                {itemCount > 0 && (
-                  <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-[10px] font-black text-midnight">
-                    {itemCount > 99 ? "99+" : itemCount}
-                  </span>
-                )}
+                <span className="hidden text-[10px] font-bold uppercase tracking-wider sm:inline">{t.cart}</span>
+                {itemCount > 0 && <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-[10px] font-black text-midnight">{itemCount > 99 ? "99+" : itemCount}</span>}
               </Link>
 
-              <button
-                type="button"
-                onClick={() => setMobileOpen((value) => !value)}
-                aria-label={mobileOpen ? "Menyuni yopish" : "Menyuni ochish"}
-                aria-expanded={mobileOpen}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-ivory transition-colors hover:border-gold/40 hover:text-gold xl:hidden"
-              >
-                {mobileOpen ? (
-                  <X className="h-5 w-5" />
-                ) : (
-                  <Menu className="h-5 w-5" />
-                )}
+              <button type="button" onClick={() => setMobileOpen(v => !v)}
+                aria-label={mobileOpen ? t.close : t.open} aria-expanded={mobileOpen}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-ivory transition-colors hover:border-gold/40 hover:text-gold xl:hidden">
+                {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </button>
             </div>
           </div>
@@ -177,61 +139,26 @@ export default function Navbar() {
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = isActive(item.href);
-
               return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={`flex items-center gap-4 rounded-xl border px-4 py-4 transition-all ${
-                    active
-                      ? "border-gold/30 bg-gold/10 text-gold"
-                      : "border-white/5 text-ivory/75 hover:border-gold/20 hover:bg-white/[0.03]"
-                  }`}
-                >
+                <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)}
+                  className={`flex items-center gap-4 rounded-xl border px-4 py-4 transition-all ${active ? "border-gold/30 bg-gold/10 text-gold" : "border-white/5 text-ivory/75 hover:border-gold/20 hover:bg-white/[0.03]"}`}>
                   <Icon className="h-5 w-5 text-gold" />
-                  <span className="text-xs font-semibold uppercase tracking-[0.15em]">
-                    {item.label}
-                  </span>
+                  <span className="text-xs font-semibold uppercase tracking-[0.15em]">{item.label}</span>
                 </Link>
               );
             })}
-              <Link
-                href="/profile"
-                aria-label="Profilni ochish"
-                title="Profil"
-                className={`group flex h-10 items-center gap-2 rounded-full border px-3 transition-all duration-300 ${
-                  pathname.startsWith("/profile")
-                    ? "border-gold bg-gold/15 text-gold"
-                    : "border-gold/30 bg-white/[0.03] text-ivory hover:border-gold hover:bg-gold/10 hover:text-gold"
-                }`}
-              >
-                <UserRound className="h-4 w-4 text-gold transition-transform group-hover:scale-110" />
-                <span className="hidden text-[10px] font-bold uppercase tracking-wider sm:inline">
-                  Profil
-                </span>
-              </Link>
 
-            <Link
-              href="/cart"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-between rounded-xl border border-gold/30 bg-gold/[0.07] px-4 py-4 text-gold"
-            >
+            <Link href="/cart" onClick={() => setMobileOpen(false)}
+              className="flex items-center justify-between rounded-xl border border-gold/30 bg-gold/[0.07] px-4 py-4 text-gold">
               <span className="flex items-center gap-4">
                 <ShoppingBag className="h-5 w-5" />
-                <span className="text-xs font-semibold uppercase tracking-[0.15em]">
-                  Savat
-                </span>
+                <span className="text-xs font-semibold uppercase tracking-[0.15em]">{t.cart}</span>
               </span>
-              <span className="rounded-full bg-gold px-2.5 py-1 text-xs font-black text-midnight">
-                {itemCount}
-              </span>
+              <span className="rounded-full bg-gold px-2.5 py-1 text-xs font-black text-midnight">{itemCount}</span>
             </Link>
 
             <div className="mt-5 border-t border-white/10 pt-5">
-              <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-muted">
-                Tilni tanlang
-              </p>
+              <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-muted">{t.choose}</p>
               <LanguageButtons mobile />
             </div>
           </nav>
