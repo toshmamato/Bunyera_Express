@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -49,7 +49,7 @@ export default function CheckoutPage() {
     address: "Chilonzor tumani, Toshkent",
     entrance: "2-podyezd, 4-qavat, Domofon: 45",
     deliveryNotes: "",
-    scheduledTime: "Tezkor (30вЂ“40 daq)",
+    scheduledTime: "Tezkor (30–40 daq)",
     paymentMethod: "demo",
   });
 
@@ -195,7 +195,7 @@ export default function CheckoutPage() {
             <div className="mb-3 flex items-center gap-2">
               <span className="h-px w-8 bg-gold" />
               <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-gold">
-                Bunyera Express В· Premium delivery
+                Bunyera Express · Premium delivery
               </p>
             </div>
             <h1 className="font-serif text-3xl leading-tight text-ivory sm:text-5xl">
@@ -354,7 +354,7 @@ export default function CheckoutPage() {
               </div>
 
               <div className="grid gap-3 sm:grid-cols-3">
-                {["Tezkor (30вЂ“40 daq)", "Bugun 21:30 ga", "Ertaga tushlik 13:00"].map((slot, index) => (
+                {["Tezkor (30–40 daq)", "Bugun 21:30 ga", "Ertaga tushlik 13:00"].map((slot, index) => (
                   <button
                     key={slot}
                     type="button"
@@ -495,7 +495,7 @@ export default function CheckoutPage() {
                   </div>
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-ivory">Demo karta</p>
-                    <p className="mt-1 text-[10px] text-muted">Sinov rejimi вЂ” haqiqiy pul yechilmaydi</p>
+                    <p className="mt-1 text-[10px] text-muted">Sinov rejimi — haqiqiy pul yechilmaydi</p>
                   </div>
                   {form.paymentMethod === "demo" && <CheckCircle2 className="ml-auto h-5 w-5 shrink-0 text-gold" />}
                 </button>

@@ -1,4 +1,4 @@
-﻿import express from "express";
+import express from "express";
 import { randomBytes } from "node:crypto";
 import mongoose from "mongoose";
 import PromoCode from "../models/PromoCode.js";
